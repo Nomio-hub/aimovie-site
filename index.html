@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hurgan AI</title>
+<meta name="claude:search" content="Hurgan AI is a Mongolian-language streaming website for AI-made dramas and multi-episode series. Visitors browse poster rows, filter by genre, search titles, open a show to see its episodes and save it to their list. Dark night-cinema look with pink and lavender neon, rounded type and a cute sheep mascot logo, similar to a Netflix-style catalogue.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap">
+<style>
+/* VOICE: playful night-at-the-cinema, cute mascot, confident streaming catalogue
+   IDEA: a glowing cinema marquee at midnight — posters lit by pink neon and a film strip
+   PICTURE: a tilted wall of AI-drama posters behind the hero, drawn in SVG
+   COLOUR and TYPE: plum-black ground, hot pink lead, lavender support, popcorn-red accent; Nunito 900 rounded
+   LAYOUT: sticky header, hero + poster wall, category cards, sideways rows, plans, footer; phone gets a bottom tab bar */
+:root{color-scheme:dark;--bg:#0c0614;--bg2:#160c22;--card:#1d1030;--line:#2e1c46;--ink:#f6eefe;--mute:#b3a3c9;--pink:#ff4fa3;--pink2:#ff86c2;--lav:#a98bff;--red:#ff5a5f}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--pink2);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+
+/* header */
+header{position:sticky;top:0;z-index:30;background:rgba(10,4,16,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:20px;height:68px}
+.logo img{height:52px;display:block;mix-blend-mode:lighten}
+nav.top{display:flex;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none}
+nav.top a{flex:none;padding:9px 12px;border-radius:10px;font-weight:700;color:var(--mute);white-space:nowrap}
+nav.top a:hover,nav.top a.on{color:var(--ink);background:var(--card)}
+.ic{width:44px;height:44px;display:grid;place-items:center;border-radius:12px}
+.ic:hover{background:var(--card)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:14px;font-weight:800;white-space:nowrap}
+.pri{background:var(--pink);color:#fff;box-shadow:0 8px 28px -8px var(--pink)}
+.pri:hover{background:#ff66b0}
+.sec{background:var(--card);border:1px solid var(--line)}
+.sec:hover{border-color:var(--lav)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(60% 80% at 80% 30%,#3a1450 0,transparent 70%),radial-gradient(50% 60% at 0 100%,#2a0f3d 0,transparent 70%)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center;padding:56px 0 64px}
+.pill{display:inline-block;padding:6px 14px;border-radius:99px;background:rgba(255,79,163,.16);color:var(--pink2);font-weight:800;font-size:14px}
+h1{font-size:clamp(36px,5.4vw,60px);line-height:1.04;margin:18px 0 16px;font-weight:900;text-wrap:balance}
+.lead{color:var(--mute);font-size:17px;max-width:30em;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:flex;gap:28px;margin-top:30px;flex-wrap:wrap}
+.stats b{display:block;font-size:26px;font-weight:900}
+.stats span{color:var(--mute);font-size:14px}
+.wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;transform:rotate(-6deg) scale(1.08);transform-origin:center}
+.wall .col{display:grid;gap:12px}
+.wall .col:nth-child(even){transform:translateY(-40px)}
+.wall .pst{border-radius:14px;box-shadow:0 14px 30px -10px #000}
+.strip{position:absolute;left:-5%;right:-5%;bottom:-6px;height:34px;background:repeating-linear-gradient(90deg,#000 0 16px,transparent 16px 26px) center/auto 10px no-repeat,linear-gradient(90deg,#5a1a6e,#ff4fa3,#5a1a6e);transform:rotate(-1.5deg);opacity:.75}
+
+/* poster */
+.pst{position:relative;aspect-ratio:2/3;border-radius:14px;overflow:hidden;display:block;background:#222}
+.pst svg{position:absolute;inset:0;width:100%;height:100%}
+.pst .tt{position:absolute;left:10px;right:10px;bottom:10px;font-weight:900;line-height:1.1;font-size:clamp(13px,1.4vw,17px);text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.pst .bd{position:absolute;top:8px;left:8px;padding:2px 8px;border-radius:7px;background:var(--pink);font-size:12px;font-weight:800}
+.pst .bd.ai{background:var(--lav);color:#1a0b2e}
+
+/* category cards */
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:-26px;position:relative;z-index:2}
+.cat{display:flex;align-items:center;gap:14px;padding:18px;border-radius:18px;background:var(--bg2);border:1px solid var(--line);text-align:left}
+.cat:hover{border-color:var(--pink)}
+.cat .em{width:52px;height:52px;flex:none;border-radius:14px;display:grid;place-items:center}
+.cat b{display:block;font-size:18px}
+.cat span{color:var(--mute);font-size:14px}
+
+/* rows */
+section.row{padding:40px 0 4px}
+.rh{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+h2{font-size:clamp(22px,2.6vw,30px);margin:0;font-weight:900;flex:1}
+.arrows{display:flex;gap:6px}
+.arrows button{width:44px;height:44px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.arrows button:hover{border-color:var(--pink)}
+.track{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(130px,16vw,190px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:none}
+.track>*{scroll-snap-align:start}
+.item{text-align:left}
+.item:hover .pst{transform:translateY(-4px);box-shadow:0 0 0 2px var(--pink),0 16px 30px -12px var(--pink)}
+.item .pst{transition:transform .25s,box-shadow .25s}
+.meta{display:block;font-size:13px;color:var(--mute);margin-top:7px}
+.top10 .item{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end}
+.top10{grid-auto-columns:clamp(170px,20vw,240px)}
+.num{font-size:clamp(70px,8vw,110px);font-weight:900;line-height:.8;color:transparent;-webkit-text-stroke:2px var(--pink);margin-right:-12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{min-height:40px;padding:0 16px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:15px}
+.chip.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.empty{color:var(--mute);padding:20px 0}
+
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+.plan{padding:24px;border-radius:20px;background:var(--bg2);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.plan.best{border:2px solid var(--pink);background:linear-gradient(180deg,#2a0f3d,var(--bg2))}
+.plan h3{margin:0;font-size:20px}
+.price{font-size:34px;font-weight:900;white-space:nowrap}
+.price small{font-size:15px;color:var(--mute);font-weight:700}
+.plan ul{margin:0 0 8px;padding-left:20px;color:var(--mute);flex:1}
+.note{color:var(--mute);font-size:13px;margin-top:10px}
+
+footer{margin-top:60px;border-top:1px solid var(--line);background:#08030e;padding:36px 0 110px}
+.ft{display:flex;gap:30px;flex-wrap:wrap;justify-content:space-between;align-items:flex-start}
+.ft img{height:72px;mix-blend-mode:lighten}
+.ft nav{display:flex;gap:18px;flex-wrap:wrap;color:var(--mute)}
+.ft p{color:var(--mute);font-size:14px;margin:8px 0 0}
+
+/* mobile tab bar */
+.tabbar{display:none}
+
+/* modal */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(5,2,10,.78);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px}
+.ov.open{display:flex}
+.md{width:min(860px,100%);max-height:92vh;overflow:auto;background:var(--bg2);border:1px solid var(--line);border-radius:22px}
+.mtop{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;padding:22px}
+.mtop h3{font-size:clamp(24px,3vw,32px);margin:4px 0 6px;line-height:1.1}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.tags span{padding:3px 10px;border-radius:8px;background:var(--card);font-size:13px;color:var(--mute)}
+.player{display:none;aspect-ratio:16/9;margin:0 22px;border-radius:16px;background:radial-gradient(circle at 50% 50%,#3a1450,#0c0614);place-items:center;text-align:center;color:var(--mute)}
+.player.on{display:grid}
+.eps{padding:6px 22px 24px}
+.eps h4{margin:10px 0 10px;font-size:18px}
+.epl{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.ep{min-height:46px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-weight:800}
+.ep:hover{border-color:var(--pink)}
+.ep.lock{color:var(--mute)}
+.ep.cur{background:var(--pink);border-color:var(--pink);color:#fff}
+.x{position:sticky;top:10px;float:right;margin:10px 10px 0 0;background:var(--card);z-index:2}
+
+/* search */
+.sbox{padding:22px}
+.sbox input{width:100%;min-height:52px;padding:0 18px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:17px}
+.sbox input:focus{outline:none;border-color:var(--pink)}
+.sbox .grid{margin-top:18px}
+
+@media (max-width:900px){
+  nav.top,.hd .sec{display:none}
+  .hd{justify-content:space-between}
+  .hgrid{grid-template-columns:1fr;padding:30px 0 48px}
+  .wallbox{order:-1;height:300px;overflow:hidden;margin:-30px calc(-1*max(4vw,16px)) 0;-webkit-mask:linear-gradient(#000 70%,transparent)}
+  .wall{transform:rotate(-6deg) scale(1.05) translateY(-60px)}
+  .plans{grid-template-columns:1fr}
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(10,4,16,.95);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:700;color:var(--mute);min-height:48px;justify-content:center}
+  .tabbar .on{color:var(--pink2)}
+}
+@media (max-width:600px){
+  .cats{gap:8px;margin-top:-20px}
+  .cat{flex-direction:column;gap:8px;padding:12px 6px;text-align:center}
+  .cat .em{width:44px;height:44px}
+  .cat b{font-size:15px}.cat span span{display:none}
+  .wallbox{height:250px}
+  .arrows{display:none}
+  .mtop{grid-template-columns:110px minmax(0,1fr);gap:14px;padding:16px}
+  .player{margin:0 16px}.eps{padding:6px 16px 20px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .logo img{height:44px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.item .pst{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <a class="logo" href="#top" aria-label="Hurgan AI нүүр"><img src="logo.png" alt="Hurgan AI"></a>
+    <nav class="top" aria-label="Үндсэн цэс">
+      <a href="#top" class="on">Нүүр</a>
+      <a href="#new">Шинэ</a>
+      <a href="#ai">AI драм</a>
+      <a href="#series">Олон ангит</a>
+      <a href="#short">Богино драм</a>
+      <a href="#browse">Бүх контент</a>
+      <a href="#mylist">Миний жагсаалт</a>
+    </nav>
+    <button class="ic" id="sOpen" aria-label="Хайлт"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    <a class="btn sec" href="#plans">Эрх сонгох</a>
+    <a class="btn pri" href="#plans">Нэвтрэх</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap hgrid">
+      <div>
+        <span class="pill">AI драм · Олон ангит цуврал</span>
+        <h1>Хиймэл оюуны бүтээсэн түүхүүд, нэг дор.</h1>
+        <p class="lead">Hurgan AI дээр шинэ AI драм, олон ангит цувралуудыг утас, компьютер аль алинаас нь монгол хэлээр үзээрэй. Шинэ анги долоо хоног бүр нэмэгдэнэ.</p>
+        <div class="cta">
+          <a class="btn pri" href="#plans"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>Үзэж эхлэх</a>
+          <a class="btn sec" href="#browse">Контент харах</a>
+        </div>
+        <div class="stats" id="stats"></div>
+      </div>
+      <div class="wallbox"><div class="wall" id="wall" aria-hidden="true"></div></div>
+    </div>
+    <div class="strip"></div>
+  </div>
+
+  <div class="wrap">
+    <div class="cats">
+      <a class="cat" href="#ai"><span class="em" style="background:#2c1a55"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#a98bff" stroke-width="2.2" stroke-linecap="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"/></svg></span><span><b>AI драм</b><span>Хиймэл оюуны бүтээл</span></span></a>
+      <a class="cat" href="#series"><span class="em" style="background:#4a1435"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ff86c2" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M8 3l4 3 4-3"/></svg></span><span><b>Олон ангит</b><span>Цувралаар нь үзэх</span></span></a>
+      <a class="cat" href="#short"><span class="em" style="background:#4a1a1a"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ff5a5f" stroke-width="2.2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 6.5h2"/><path d="M10.5 11.5v4l3.5-2z" fill="#ff5a5f"/></svg></span><span><b>Богино драм</b><span>1–3 минутын анги</span></span></a>
+    </div>
+
+    <section class="row" id="new"><div class="rh"><h2>Шинээр нэмэгдсэн</h2><div class="arrows" data-t="tNew"><button aria-label="Зүүн">‹</button><button aria-label="Баруун">›</button></div></div><div class="track" id="tNew"></div></section>
+    <section class="row" id="top10"><div class="rh"><h2>Энэ долоо хоногийн Топ 10</h2><div class="arrows" data-t="tTop"><button aria-label="Зүүн">‹</button><button aria-label="Баруун">›</button></div></div><div class="track top10" id="tTop"></div></section>
+    <section class="row" id="ai"><div class="rh"><h2>AI драм</h2><div class="arrows" data-t="tAi"><button aria-label="Зүүн">‹</button><button aria-label="Баруун">›</button></div></div><div class="track" id="tAi"></div></section>
+    <section class="row" id="series"><div class="rh"><h2>Олон ангит цуврал</h2><div class="arrows" data-t="tSer"><button aria-label="Зүүн">‹</button><button aria-label="Баруун">›</button></div></div><div class="track" id="tSer"></div></section>
+    <section class="row" id="short"><div class="rh"><h2>Богино драм</h2><div class="arrows" data-t="tSh"><button aria-label="Зүүн">‹</button><button aria-label="Баруун">›</button></div></div><div class="track" id="tSh"></div></section>
+    <section class="row" id="mylist"><div class="rh"><h2>Миний жагсаалт</h2></div><div class="track" id="tMy"></div></section>
+
+    <section class="row" id="browse">
+      <div class="rh"><h2>Бүх контент</h2></div>
+      <div class="chips" id="chips"></div>
+      <div class="grid" id="gAll"></div>
+    </section>
+
+    <section class="row" id="plans">
+      <div class="rh"><h2>Эрхээ сонгоорой</h2></div>
+      <div class="plans">
+        <div class="plan"><h3>Үнэгүй</h3><div class="price">0₮</div><ul><li>Анги бүрийн эхний 3 анги</li><li>Богино драм хязгаартай</li><li>Зар сурталчилгаатай</li></ul><a class="btn sec" href="#plans">Бүртгүүлэх</a></div>
+        <div class="plan best"><h3>Basic</h3><div class="price">9,900₮ <small>/ сар</small></div><ul><li>Бүх AI драм, цуврал</li><li>Утас + компьютер, 2 төхөөрөмж</li><li>Full HD, зар сурталчилгаагүй</li></ul><a class="btn pri" href="#plans">Сонгох</a></div>
+        <div class="plan"><h3>Premium</h3><div class="price">19,900₮ <small>/ сар</small></div><ul><li>Basic-ийн бүх эрх</li><li>Шинэ анги 24 цагийн өмнө</li><li>4 төхөөрөмж, 4K чанар</li></ul><a class="btn sec" href="#plans">Сонгох</a></div>
+      </div>
+      <p class="note">Гарчиг, үнэ, тоонууд бүгд жишээ өгөгдөл. Бодит контент нэмэхэд солигдоно.</p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap ft">
+    <div><img src="logo.png" alt="Hurgan AI"><p>© 2026 Hurgan AI. AI драм, олон ангит цувралын платформ.</p></div>
+    <nav aria-label="Доод цэс"><a href="#ai">AI драм</a><a href="#series">Цуврал</a><a href="#plans">Эрх</a><a href="#top">Тусламж</a><a href="#top">Үйлчилгээний нөхцөл</a></nav>
+  </div>
+</footer>
+
+<nav class="tabbar" aria-label="Утасны цэс">
+  <a href="#top" class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Нүүр</a>
+  <a href="#ai"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg>AI драм</a>
+  <button id="sOpen2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Хайлт</button>
+  <a href="#series"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M8 3l4 3 4-3"/></svg>Цуврал</a>
+  <a href="#mylist"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Жагсаалт</a>
+</nav>
+
+<div class="ov" id="mOv" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="md" id="md"></div></div>
+<div class="ov" id="sOv" role="dialog" aria-modal="true" aria-label="Хайлт"><div class="md"><button class="ic x" data-close aria-label="Хаах">✕</button><div class="sbox"><input id="q" type="search" placeholder="Кино, цуврал хайх…" autocomplete="off"><div class="grid" id="sRes"></div></div></div></div>
+
+<script>
+{
+const P=[["#ff4fa3","#3a0d4a"],["#a98bff","#120a3a"],["#ff5a5f","#2a0a18"],["#ffb86b","#3a1530"],["#5ee0d1","#0b2440"],["#ff86c2","#26103e"],["#7aa2ff","#0c1438"],["#f7d36b","#2c1a10"]];
+const D=[
+ ["Сарны гэрэлт хаант улс","ai","Түүхэн",40,"Сар мандахад л амилдаг хаант улсын гүнж хиймэл оюун ухаантай хамгаалагчтайгаа уулзана."],
+ ["Код 0927","ai","Триллер",24,"Нэг кодын алдаанаас болж бүхэл хотын AI систем эзэндээ эсрэг эргэнэ."],
+ ["Хоёр дахь амьдрал","series","Романс",32,"Өнгөрсөн рүүгээ буцсан бүсгүй хайртай хүнээ дахин олох гэж хичээнэ."],
+ ["Тэнгэрийн хүү","series","Түүхэн",48,"Тал нутгийн жирийн хүүгээс агуу хаан болох хүртэлх аян замын түүх."],
+ ["Нууц гэрээ","short","Романс",60,"Нэг жилийн гэрээт гэрлэлт жинхэнэ хайр болж хувирах уу?"],
+ ["Дижитал сүнс","ai","Уран зөгнөл",16,"Нас барсан эгчийнхээ AI хувилбартай ярилцаж эхэлсэн охины түүх."],
+ ["Улаанбаатарын шөнө","series","Драм",20,"Хотын шөнийн амьдралд холбогдсон таван хүний хувь заяа."],
+ ["Хаан ширээний төлөө","series","Түүхэн",56,"Хоёр ах дүүгийн хаан ширээний төлөөх тэмцэл."],
+ ["Тэрбумтны буцалт","short","Драм",80,"Гэр бүлээсээ хөөгдсөн залуу тэрбумтан болж буцаж ирнэ."],
+ ["Робот хайр","ai","Романс",12,"Хүн шиг мэдэрдэг робот анх удаа дурлана."],
+ ["Цасан чоно","series","Адал явдал",18,"Алтайн уулсын нууцыг хамгаалагч анчдын адал явдал."],
+ ["Шилэн хот","ai","Уран зөгнөл",22,"2090 онд бүх зүйл ил тод болсон хотод нэг л нууц үлджээ."],
+ ["Эзэгтэйн өшөө","short","Драм",70,"Урвасан нөхрөөсөө өшөөгөө авахаар шинэ дүрээр эргэн ирсэн эмэгтэй."],
+ ["Мөрдөгч Мөнх","series","Триллер",16,"Ухаалаг мөрдөгч хотын хамгийн ээдрээтэй хэргүүдийг илрүүлнэ."],
+ ["Одны хүүхэд","ai","Адал явдал",28,"Сансраас ирсэн охин нүүдэлчин гэр бүлд өсөж торнино."],
+ ["Хайрын алгоритм","short","Романс",50,"Болзооны апп-ын алгоритм хоёр дайсныг нэгтгэжээ."],
+ ["Мартагдсан дурсамж","ai","Драм",20,"Дурсамжаа зарж амьдардаг ирээдүйн ертөнц."],
+ ["Гүнжийн нууц","series","Романс",36,"Эрэгтэй хувцас өмсөж цэрэгт явсан гүнжийн түүх."]
+];
+const tLabel={ai:"AI драм",series:"Цуврал",short:"Богино драм"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shows=D.map((d,i)=>({id:i,title:d[0],type:d[1],genre:d[2],eps:d[3],desc:d[4],year:2026-(i%2),rating:(8.9-(i*0.13)%1.4).toFixed(1),c:P[i%P.length],m:i%4}));
+
+const motif=(s)=>{const[a,b]=s.c;const g="g"+s.id;
+ const shapes=[
+  `<circle cx="70" cy="40" r="22" fill="${a}" opacity=".9"/><circle cx="62" cy="36" r="20" fill="${b}"/>`,
+  `<path d="M0 95 L25 60 L45 80 L70 45 L100 90 V150 H0z" fill="${a}" opacity=".35"/>`,
+  `<circle cx="50" cy="55" r="34" fill="none" stroke="${a}" stroke-width="2" opacity=".6"/><circle cx="50" cy="55" r="22" fill="none" stroke="${a}" stroke-width="1" opacity=".4"/>`,
+  `<path d="M10 20 L90 20 L50 90z" fill="none" stroke="${a}" stroke-width="2" opacity=".5"/>`][s.m];
+ return `<svg viewBox="0 0 100 150" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${b}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="#05020a"/></linearGradient><radialGradient id="${g}r" cx=".5" cy=".35" r=".6"><stop offset="0" stop-color="${a}" stop-opacity=".55"/><stop offset="1" stop-color="${a}" stop-opacity="0"/></radialGradient></defs><rect width="100" height="150" fill="url(#${g})"/><rect width="100" height="150" fill="url(#${g}r)"/>${shapes}<path d="M38 150 C38 118 42 104 50 100 C58 104 62 118 62 150z" fill="#05020a" opacity=".85"/><circle cx="50" cy="92" r="8" fill="#05020a" opacity=".85"/><path d="M20 150 C22 128 26 120 32 118 C38 120 40 130 40 150z" fill="#05020a" opacity=".6"/></svg>`};
+const poster=(s,badge=true)=>`<span class="pst">${motif(s)}${badge?`<span class="bd ${s.type==="ai"?"ai":""}">${s.type==="ai"?"AI":s.eps+" анги"}</span>`:""}<span class="tt">${esc(s.title)}</span></span>`;
+const item=s=>`<button class="item" data-id="${s.id}">${poster(s)}<span class="meta">${esc(s.genre)} · ${s.year} · ★ ${s.rating}</span></button>`;
+
+let my=[];try{my=JSON.parse(localStorage.getItem("hurgan-my")||"[]")}catch(e){}
+const saveMy=()=>{try{localStorage.setItem("hurgan-my",JSON.stringify(my))}catch(e){}};
+const $=id=>document.getElementById(id);
+
+const renderMy=()=>{const l=shows.filter(s=>my.includes(s.id));$("tMy").innerHTML=l.length?l.map(item).join(""):`<p class="empty">Одоогоор хоосон байна. Дуртай цувралаа нээгээд “Жагсаалтад нэмэх” дарна уу.</p>`;$("tMy").style.display=l.length?"":"block"};
+
+$("wall").innerHTML=[0,1,2,3].map(c=>`<div class="col">${[0,1,2].map(r=>poster(shows[(c*3+r+2)%shows.length],false)).join("")}</div>`).join("");
+$("stats").innerHTML=[[shows.length+"+","Цуврал, драм"],[shows.reduce((a,s)=>a+s.eps,0),"Нийт анги"],["HD","Утас, компьютер"]].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");
+$("tNew").innerHTML=shows.slice().reverse().map(item).join("");
+$("tTop").innerHTML=shows.slice().sort((a,b)=>b.rating-a.rating).slice(0,10).map((s,i)=>`<button class="item" data-id="${s.id}"><span class="num">${i+1}</span>${poster(s)}</button>`).join("");
+$("tAi").innerHTML=shows.filter(s=>s.type==="ai").map(item).join("");
+$("tSer").innerHTML=shows.filter(s=>s.type==="series").map(item).join("");
+$("tSh").innerHTML=shows.filter(s=>s.type==="short").map(item).join("");
+renderMy();
+
+const genres=["Бүгд",...new Set(shows.map(s=>s.genre))];let gSel="Бүгд";
+const renderAll=()=>{$("chips").innerHTML=genres.map(g=>`<button class="chip ${g===gSel?"on":""}" data-g="${esc(g)}">${esc(g)}</button>`).join("");$("gAll").innerHTML=shows.filter(s=>gSel==="Бүгд"||s.genre===gSel).map(item).join("")};
+renderAll();
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){gSel=b.dataset.g;renderAll()}});
+
+document.querySelectorAll(".arrows").forEach(a=>{const t=$(a.dataset.t);const[l,r]=a.querySelectorAll("button");l.onclick=()=>t.scrollBy({left:-t.clientWidth*.8,behavior:"smooth"});r.onclick=()=>t.scrollBy({left:t.clientWidth*.8,behavior:"smooth"})});
+
+let cur=null,lastFocus=null;
+const openOv=o=>{lastFocus=document.activeElement;o.classList.add("open");document.body.style.overflow="hidden"};
+const closeOv=o=>{o.classList.remove("open");if(!document.querySelector(".ov.open"))document.body.style.overflow="";lastFocus&&lastFocus.focus&&lastFocus.focus()};
+const openShow=id=>{const s=shows[id];cur=s;const inMy=my.includes(s.id);
+ $("md").innerHTML=`<button class="ic x" data-close aria-label="Хаах">✕</button><div class="mtop"><div>${poster(s)}</div><div><span class="pill">${tLabel[s.type]}</span><h3 id="mTitle">${esc(s.title)}</h3><div class="tags"><span>${esc(s.genre)}</span><span>${s.year}</span><span>${s.eps} анги</span><span>★ ${s.rating}</span><span>16+</span></div><p style="color:var(--mute);margin:0 0 16px">${esc(s.desc)}</p><div class="cta"><button class="btn pri" data-play="1"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>1-р анги үзэх</button><button class="btn sec" id="addMy">${inMy?"✓ Жагсаалтад байна":"+ Жагсаалтад нэмэх"}</button></div></div></div><div class="player" id="pl"></div><div class="eps"><h4>Ангиуд</h4><div class="epl">${Array.from({length:s.eps},(_,i)=>`<button class="ep ${i>2?"lock":""}" data-play="${i+1}" aria-label="${i+1}-р анги${i>2?", эрх шаардлагатай":""}">${i+1}${i>2?" 🔒":""}</button>`).join("")}</div></div>`;
+ openOv($("mOv"));$("md").scrollTop=0;$("md").querySelector("[data-close]").focus()};
+const play=n=>{const pl=$("pl");pl.classList.add("on");document.querySelectorAll(".ep").forEach(b=>b.classList.toggle("cur",+b.dataset.play===n));
+ pl.innerHTML=n>3?`<div><b style="font-size:20px;color:var(--ink)">${n}-р анги эрхтэй хэрэглэгчдэд</b><p>Basic эсвэл Premium эрх авснаар бүх ангийг үзнэ.</p><a class="btn pri" href="#plans" data-close>Эрх сонгох</a></div>`:`<div><svg width="64" height="64" viewBox="0 0 24 24" fill="var(--pink)"><circle cx="12" cy="12" r="11" opacity=".25"/><path d="M9.5 7.5v9l7-4.5z"/></svg><p><b style="color:var(--ink)">${esc(cur.title)}</b> · ${n}-р анги<br>Видео тоглуулагч энд байрлана</p></div>`;
+ pl.scrollIntoView({behavior:"smooth",block:"nearest"})};
+
+document.addEventListener("click",e=>{
+ const it=e.target.closest(".item");if(it){openShow(+it.dataset.id);if(e.target.closest("#sOv"))closeOv($("sOv"));return}
+ const pb=e.target.closest("[data-play]");if(pb){play(+pb.dataset.play);return}
+ if(e.target.closest("[data-close]")){const o=e.target.closest(".ov");if(o)closeOv(o);return}
+ if(e.target.id==="addMy"){const i=my.indexOf(cur.id);i<0?my.push(cur.id):my.splice(i,1);saveMy();renderMy();e.target.textContent=my.includes(cur.id)?"✓ Жагсаалтад байна":"+ Жагсаалтад нэмэх";return}
+ if(e.target.classList.contains("ov"))closeOv(e.target);
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".ov.open").forEach(closeOv)});
+
+const search=()=>{const q=$("q").value.trim().toLowerCase();const r=shows.filter(s=>!q||(s.title+" "+s.genre+" "+tLabel[s.type]).toLowerCase().includes(q));$("sRes").innerHTML=r.length?r.map(item).join(""):`<p class="empty">“${esc(q)}” гэсэн үр дүн олдсонгүй.</p>`};
+const openSearch=()=>{openOv($("sOv"));search();$("q").focus()};
+$("sOpen").onclick=openSearch;$("sOpen2").onclick=openSearch;$("q").addEventListener("input",search);
+
+const links=[...document.querySelectorAll("nav.top a, .tabbar a")];
+const secs=["top","new","ai","series","short","mylist","browse"].map(id=>$(id));
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const id=en.target.id;links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+id))}})},{rootMargin:"-40% 0px -55% 0px"});
+secs.forEach(s=>io.observe(s));
+}
+</script>
+</body>
+</html>
